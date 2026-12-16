@@ -1,35 +1,11 @@
 
 uint8_t who_am_i = 0;
-uint8_t sensor_found = 0;
+HAL_StatusTypeDef result;
 
-HAL_StatusTypeDef status;
-
-status = HAL_I2C_Mem_Read(&hi2c1,
-                          (0x68 << 1),
+result = HAL_I2C_Mem_Read(&hi2c1,
+                          0x68 << 1,
                           0x75,
                           I2C_MEMADD_SIZE_8BIT,
                           &who_am_i,
                           1,
                           100);
-
-if (status == HAL_OK && who_am_i == 0x68)
-{
-    sensor_found = 68;
-}
-else
-{
-    who_am_i = 0;
-
-    status = HAL_I2C_Mem_Read(&hi2c1,
-                              (0x69 << 1),
-                              0x75,
-                              I2C_MEMADD_SIZE_8BIT,
-                              &who_am_i,
-                              1,
-                              100);
-
-    if (status == HAL_OK && who_am_i == 0x68)
-    {
-        sensor_found = 69;
-    }
-}
